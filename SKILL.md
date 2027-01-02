@@ -100,13 +100,18 @@ Follow the exact 3-part `#affiliate` description format from Section 1, and opti
 
 1. **Research & Inspect:** Pick 4 distinct non-duplicate `amazon.in` products (checking 30–60 day seasonal relevance), verify stock & ratings, and inspect each live `/dp/<ASIN>` visual appearance.
 2. **Plan Variety & SEO Matrix:** Assign each Pin a unique visual archetype (#1–#8), palette, model/no-model framing, front-loaded mobile title, natural keyword sentences (no hashtag clutter), and literal `alt_text`.
-3. **Generate & Verify Images:** Generate photorealistic `1024×1536` (`2:3`) PNGs (`image-generator` / Nano Banana first; if `image-generator` hits `429`, fall back to **Cloudflare Workers AI `@cf/black-forest-labs/flux-1-schnell`** via `.env` + HTML/Chrome `1024×1536` typographic overlay, or `https://chatgpt.com/`) with `2–3` curiosity-gap callouts, save to `assets/`, and verify every PNG via `read_file` against the real Amazon listing. **Never use flat Chrome/SVG diagram fallbacks** — every Pin must use a photorealistic AI-generated scene.
+3. **Generate & Verify Images:** Generate photorealistic `1024×1536` (`2:3`) PNGs (`image-generator` / Nano Banana first; if `image-generator` hits `429`, fall back to **Cloudflare Workers AI `@cf/black-forest-labs/flux-1-schnell`** via `.env` + HTML/Chrome `1024×1536` typographic overlay, or `https://chatgpt.com/`) with `2–3` curiosity-gap callouts, save to `assets/`, and **compare every PNG 1:1 (`1000×1500`) against the real Amazon `/dp/<ASIN>` photos** before scheduling/publishing (exact shape, colour, parts, buttons/push-switches vs. rotary dials, dial/hands/strap, exact item count for multi-piece sets, valid clock/screen readouts like `10:10` with real date & temp, zero unverified posture/health claims, no invented date windows or Apple logos). **Never use flat Chrome/SVG diagram fallbacks** — every Pin must use a photorealistic AI-generated scene.
 4. **Publish & Verify Live Pins (or Native 3-Hour Cloud Scheduling):**
    - For standard single batches (4 Pins): publish immediately, fill Title, `#affiliate` Description, Destination Link (`?tag=saurabh0053-21`), Board, **Alt Text**, and **Tagged Topics** (UI), then verify the live Pin URL (`https://in.pinterest.com/pin/<id>/`).
    - **Morning Multi-Batch Mode (Mac Can Stay Closed Afterward):** When the user asks for a full day's multi-batch drop (e.g., *"make 14 pins and schedule at 3-hour gaps"*), publish the first **4 Pins immediately**, then upload the remaining **up to 10 Pins** (Pinterest's active native-queue limit) using Pinterest's built-in **"Publish at a later date"** toggle spaced at **3-hour intervals** (`+3h` -> 4 Pins, `+6h` -> 4 Pins, `+9h` -> 2 Pins) so Pinterest's own servers publish them while the Mac is closed.
 5. **Sync Google Sheet & Amazon.in Storefront:**
    - Update `Products`, `Pinterest Queue` (`Posted` for live Pins, `Scheduled` with target slot for natively scheduled Pins), and `Amazon Import` in `12SAm0xm7biFAhaP_L7Fr109xrgpNXyuW6peXIBsoSR8` and confirm via `gsheets readonly read`.
-   - **Amazon.in Storefront Sync (`Smart Finds India`):** Also add every new published product to the matching Idea List on the Amazon.in Influencer Storefront (`https://www.amazon.in/shop/influencer-07b91ef1`, Store ID `saurabhranj01-21`, storefront name `Smart Finds India` matching Pinterest).
+   - **Amazon.in Storefront Sync (`Smart Finds India`):** Also add every new published/scheduled product to its matching board Idea List on the Amazon.in Influencer Storefront (`https://www.amazon.in/shop/influencer-07b91ef1`, Store ID `saurabhranj01-21`, storefront name `Smart Finds India` matching Pinterest):
+     - `Desk & Office Gear`: `https://www.amazon.in/shop/influencer-07b91ef1/list/3SW75KBN4BCOY`
+     - `Smart Gadgets`: `https://www.amazon.in/shop/influencer-07b91ef1/list/312E1GIY10EMU`
+     - `Home & Kitchen Finds`: `https://www.amazon.in/shop/influencer-07b91ef1/list/25R9C8Q7CVNPM`
+     - `Gift Ideas India`: `https://www.amazon.in/shop/influencer-07b91ef1/list/20K92ZGICLO8D`
+     - Keep `Work From Home Desk Setup Essentials` (`2DU9H474LBNIG`) intact at its 10 curated items.
 
 ---
 
